@@ -1,0 +1,23 @@
+services:
+  cassandra-nodo:
+    image: cassandra:5.0
+    container_name: cassandra-nodo-extra
+    hostname: cassandra-nodo-extra
+    ports:
+      - "${NODE_IP}:7000:7000"
+      - "${NODE_IP}:9042:9042"
+    environment:
+      CASSANDRA_CLUSTER_NAME: ClusterSpaceHey
+      CASSANDRA_SEEDS: ${SEED_IP:?Define SEED_IP in .env}
+      CASSANDRA_LISTEN_ADDRESS: auto
+      CASSANDRA_BROADCAST_ADDRESS: ${NODE_IP:?Define NODE_IP in .env}
+      CASSANDRA_BROADCAST_RPC_ADDRESS: ${NODE_IP:?Define NODE_IP in .env}
+      CASSANDRA_ENDPOINT_SNITCH: SimpleSnitch
+      MAX_HEAP_SIZE: 2G
+      HEAP_NEWSIZE: 512M
+    volumes:
+      - cassandra_nodo_data:/var/lib/cassandra
+    restart: unless-stopped
+
+volumes:
+  cassandra_nodo_data:

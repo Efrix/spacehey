@@ -1,0 +1,26 @@
+services:
+  cassandra-seed:
+    image: cassandra:5.0
+    container_name: cassandra-seed
+    hostname: cassandra-seed
+    ports:
+      - "7000:7000"
+      - "7001:7001"
+      - "7199:7199"
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ClusterSpaceHey
+      - CASSANDRA_SEEDS=${SEED_IP:?Define SEED_IP in .env}
+      - CASSANDRA_LISTEN_ADDRESS=auto
+      - CASSANDRA_BROADCAST_ADDRESS=${SEED_IP:?Define SEED_IP in .env}
+      - CASSANDRA_BROADCAST_RPC_ADDRESS=${SEED_IP:?Define SEED_IP in .env}
+      - CASSANDRA_ENDPOINT_SNITCH=SimpleSnitch
+      - MAX_HEAP_SIZE=2G
+      - HEAP_NEWSIZE=512M
+    volumes:
+      - cassandra_seed_data:/var/lib/cassandra
+      - ./schema_5_modulos.cql:/docker-entrypoint-initdb.d/schema_5_modulos.cql:ro
+    restart: unless-stopped
+
+volumes:
+  cassandra_seed_data:

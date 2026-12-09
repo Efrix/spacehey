@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=index.php">
+  <title>Abriendo estado del clúster…</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Space<span>Hey</span> <small>// TEST LAB</small></div>
+      <div class="net-pill">
+        Cassandra TCP: <strong><!-- <?php echo htmlspecialchars($cassandraHost . ':' . $cassandraPort); ?> --></strong>
+        <span class="badge <!-- <?php echo $statusClass; ?> -->"><!-- <?php echo htmlspecialchars($statusText); ?> --></span>
+      </div>
+    </div>
+    <nav class="subnav">
+      <span>Inicio</span>
+      <span>Explorar</span>
+      <span>Clúster 5-Laps</span>
+      <span>Estado: PHP 8.3.36</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="col-left">
+      <section class="card profile-card">
+        <h1>CompaDev_83</h1>
+        <p class="mood"><strong>Mood:</strong> Calando si no truena el clúster 🔌</p>
+        <div class="avatar-box">
+          <div class="avatar-fake">💻<br><span>XAMPP + 9042</span></div>
+        </div>
+        <div class="meta-list">
+          <div><b>Rol:</b> Nodo / Dev Local</div>
+          <div><b>Back:</b> PHP 8.3.36</div>
+          <div><b>DB:</b> Apache Cassandra</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">Conexión a Cassandra</div>
+        <div class="card-body">
+          <p class="small-note">Prueba de socket TCP directo al puerto 9042 (sin depender de `.dll` viejas de PHP 7).</p>
+          <p class="diag-msg"><!-- <?php echo htmlspecialchars($diagMessage); ?> --></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">Top 5 del Clúster</div>
+        <div class="card-body friends-grid">
+          <div class="friend"><span>🟢</span><small>Lap-Seed</small></div>
+          <div class="friend"><span>🟡</span><small>Lap-02</small></div>
+          <div class="friend"><span>🟡</span><small>Lap-03</small></div>
+          <div class="friend"><span>🟡</span><small>Lap-04</small></div>
+          <div class="friend"><span>🟡</span><small>Lap-05</small></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="col-right">
+      <div class="banner-alert">
+        <strong>Modo prueba:</strong> Escribe un boletín o comentario abajo para calar el flujo Front &rarr; PHP &rarr; respuesta.
+      </div>
+
+      <section class="card">
+        <div class="card-header">Publicar en el Muro</div>
+        <div class="card-body">
+          <form method="POST" action="index.php" class="post-form">
+            <label>
+              Tu apodo / lap:
+              <input type="text" name="autor" maxlength

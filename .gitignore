@@ -1,0 +1,19 @@
+# Local machine configuration
+/.env
+**/.env
+
+# Local user content and generated state
+/uploads/*
+!/uploads/.htaccess
+/posts.json
+
+# Legacy copies and local network notes
+/para otros/
+/para otros.zip
+/nurvo.txt
+/ejecucion.txt
+
+# Operating system files and logs
+Thumbs.db
+.DS_Store
+*.log

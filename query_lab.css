@@ -1,0 +1,268 @@
+.query-page {
+  width: min(1200px, calc(100% - 40px));
+  margin: 32px auto 55px;
+}
+
+.query-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.query-page-heading h1 {
+  margin: 4px 0;
+  color: #263d61;
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -1px;
+}
+
+.query-page-heading p,
+.params-heading p {
+  margin: 0;
+  color: #778397;
+  font-size: 13px;
+}
+
+.query-result,
+.query-params {
+  margin-bottom: 20px;
+  padding: 18px;
+}
+
+.query-result-heading,
+.params-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.query-result-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.query-result-heading h2,
+.params-heading h2 {
+  margin: 0;
+  color: #34445a;
+  font-size: 17px;
+}
+
+.query-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 39px;
+  min-height: 26px;
+  padding: 3px 8px;
+  color: #fff;
+  background: #7651a5;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.result-count {
+  color: #738095;
+  font-size: 12px;
+}
+
+.query-table-name {
+  margin: 10px 0 7px;
+  color: #778397;
+  font-size: 12px;
+}
+
+.query-cql {
+  display: block;
+  max-height: 100px;
+  margin-bottom: 14px;
+  padding: 10px;
+  overflow: auto;
+  color: #dce8f8;
+  background: #23344e;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty-result {
+  margin: 0;
+  padding: 12px;
+  color: #6d7b90;
+  background: #f5f8fc;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.params-heading {
+  margin-bottom: 14px;
+}
+
+.params-heading p {
+  margin-top: 3px;
+}
+
+.params-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.params-grid label {
+  display: grid;
+  gap: 5px;
+  color: #5e6b80;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.params-grid input {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 9px;
+  color: #34445a;
+  background: #fff;
+  border: 1px solid #d5dce7;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.query-module {
+  margin: 26px 0;
+}
+
+.query-module > header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.query-module > header > span {
+  color: #8290a4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.query-module > header h2 {
+  margin: 0;
+  color: #35445a;
+  font-size: 17px;
+}
+
+.query-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.query-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 9px;
+  box-shadow: 0 3px 10px #253c5e08;
+}
+
+.query-card.selected {
+  border-color: #839fc8;
+  box-shadow: 0 0 0 2px #2456a615;
+}
+
+.query-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.query-card-top code {
+  max-width: 70%;
+  overflow: hidden;
+  color: #7d899a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.query-card h3 {
+  min-height: 38px;
+  margin: 10px 0 13px;
+  color: #35445a;
+  font-size: 13px;
+}
+
+.query-card form {
+  margin-top: auto;
+}
+
+.query-run {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  color: #2456a6;
+  background: #f2f6fc;
+  border: 1px solid #e2eaf5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.query-run:hover {
+  color: #fff;
+  background: #2456a6;
+}
+
+.query-footnote {
+  padding: 13px 15px;
+  color: #778397;
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .query-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .params-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .query-page {
+    width: calc(100% - 28px);
+    margin-top: 22px;
+  }
+
+  .query-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .query-grid,
+  .params-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .query-result,
+  .query-params {
+    padding: 14px;
+  }
+}
